@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>No Sabes Na – Lanzamiento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    .glow-yellow {
+      text-shadow: 0 0 40px rgba(234,179,8,.9);
+    }
+
+    /* ✨ Partículas */
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    /* 🌀 Portada flotante */
+    .animate-float {
+      animation: floatCover 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCover {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* 🌌 Líneas neón */
+    .neon-lines::before,
+    .neon-lines::after {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #facc15, transparent);
+      opacity: .4;
+      animation: scan 8s linear infinite;
+    }
+
+    .neon-lines::after {
+      top: 60%;
+      animation-delay: 4s;
+    }
+
+    .neon-lines::before {
+      top: 30%;
+    }
+
+    @keyframes scan {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    /* 💥 Explosión */
+    .burst {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #facc15, transparent);
+      border-radius: 50%;
+      animation: burst 1s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes burst {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(6); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white min-h-screen overflow-hidden relative">
+
+  <!-- ✨ Partículas -->
+  <div class="absolute inset-0 pointer-events-none" id="particles"></div>
+
+  <!-- Contenido -->
+  <main class="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 text-center">
+
+    <!-- Badge -->
+    <span class="mb-6 px-4 py-1 rounded-full border border-fuchsia-500 text-fuchsia-400 text-xs tracking-widest">
+      🎵 NUEVO SINGLE
+    </span>
+
+    <!-- Cover -->
+    <div class="relative mb-10 sm:mb-12 neon-frame animate-float">
+      <div class="neon-border"></div>
+
+      <img src="nosabesnah.jpg"
+           class="relative w-52 sm:w-64 md:w-72 rounded-3xl z-10 select-none">
+
+      <!-- Equalizador -->
+      <div class="equalizer absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex gap-1 z-20">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Líneas neón -->
+    <div class="neon-lines absolute inset-0 pointer-events-none"></div>
+
+    <!-- Texto -->
+    <p class="uppercase tracking-[0.4em] text-xs sm:text-sm text-gray-400 mb-3">
+      Próximamente
+    </p>
+
+    <h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-yellow-400 glow-yellow mb-4">
+      NO SABES NA
+    </h1>
+
+    <p class="text-gray-300 mb-8 sm:mb-10 text-sm sm:text-base">
+      Luisfer Navarro · Artoy · Puras Vibes
+    </p>
+
+    <!-- Countdown -->
+    <div class="grid grid-cols-2 sm:flex gap-4 sm:gap-6 mb-12 sm:mb-14">
+      <div class="bg-white/5 backdrop-blur-xl rounded-2xl px-5 py-4 text-center">
+        <span id="d" class="block text-3xl sm:text-4xl font-bold text-yellow-400">00</span>
+        <small class="text-xs tracking-widest text-gray-400">DÍAS</small>
+      </div>
+
+      <div class="bg-white/5 backdrop-blur-xl rounded-2xl px-5 py-4 text-center">
+        <span id="h" class="block text-3xl sm:text-4xl font-bold text-yellow-400">00</span>
+        <small class="text-xs tracking-widest text-gray-400">HRS</small>
+      </div>
+
+      <div class="bg-white/5 backdrop-blur-xl rounded-2xl px-5 py-4 text-center">
+        <span id="m" class="block text-3xl sm:text-4xl font-bold text-yellow-400">00</span>
+        <small class="text-xs tracking-widest text-gray-400">MIN</small>
+      </div>
+
+      <div class="bg-white/5 backdrop-blur-xl rounded-2xl px-5 py-4 text-center">
+        <span id="s" class="block text-3xl sm:text-4xl font-bold text-yellow-400">00</span>
+        <small class="text-xs tracking-widest text-gray-400">SEG</small>
+      </div>
+    </div>
+
+    <!-- 🔔 NOTIFÍCAME -->
+    <form id="notifyForm" class="max-w-md w-full px-1">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          type="email"
+          required
+          inputmode="email"
+          placeholder="Tu correo electrónico"
+          class="w-full px-5 py-3 rounded-full bg-white/10 backdrop-blur text-white placeholder-gray-400 outline-none border border-white/10 focus:border-yellow-400 transition"
+        >
+        <button
+          type="submit"
+          class="w-full sm:w-auto px-6 py-3 rounded-full bg-yellow-400 text-black font-bold hover:scale-105 transition">
+          🔔 Notifícame
+        </button>
+      </div>
+
+      <p id="msg" class="mt-4 text-sm text-green-400 hidden">
+        ✅ Te avisaremos cuando salga 🔥
+      </p>
+    </form>
+
+  </main>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    emailjs.init("y1IGB-IWkN-YsCCwY");
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
